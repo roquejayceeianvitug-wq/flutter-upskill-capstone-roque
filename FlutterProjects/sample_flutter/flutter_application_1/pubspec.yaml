@@ -1,0 +1,44 @@
+name: flutter_application_1
+description: "DryV - A Flood Navigation App"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # iOS-style icons
+  cupertino_icons: ^1.0.8
+
+  # Google Maps Flutter (for navigation map)
+  google_maps_flutter: ^2.9.0
+
+  # Geolocator (to get current user location)
+  geolocator: ^12.0.0
+
+  # Geocoding (convert coordinates <-> addresses)
+  geocoding: ^3.0.0
+
+  # Provider (state management for dark/light mode & app data)
+  provider: ^6.1.2
+
+  # For vector icons (like dark/light toggle)
+  flutter_svg: ^2.0.9
+
+  # Polyline points for routes
+  flutter_polyline_points: ^2.0.0
+
+  # HTTP for API requests (like flood data)
+  http: ^1.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
