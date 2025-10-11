@@ -2,8 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 import 'weather_page.dart';
 import 'notification_helper.dart';
-import 'package:workmanager/workmanager.dart';
-import 'background_fetch.dart';
 
 // The main entry point of the application wrapped with Riverpod's ProviderScope
 void main() {
@@ -11,24 +9,7 @@ void main() {
   // Initialize notifications before runApp
   NotificationHelper.instance.init();
 
-  // Initialize Workmanager (Android-only). The callbackDispatcher must be
-  // registered before calling initialize.
-  Workmanager().initialize(
-    callbackDispatcher,
-    isInDebugMode: false, // set true to see logs during development
-  );
-
-  // Register a periodic task to run roughly every 15 minutes. Android may batch
-  // or delay tasks; behavior depends on OS optimizations.
-  Workmanager().registerPeriodicTask(
-    'day7_fetch_risk',
-    fetchRiskTask,
-    frequency: const Duration(minutes: 15),
-    // You can add constraints here if needed, eg requiring network
-    constraints: Constraints(
-      networkType: NetworkType.connected,
-    ),
-  );
+  runApp(const ProviderScope(child: MyApp()));
   runApp(const ProviderScope(child: MyApp()));
 }
 

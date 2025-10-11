@@ -15,6 +15,4 @@ For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
 
-## Day-by-day notes
-
-- Day 7: Background Execution — see `DAY_7.md` for the plan to add Android background fetch and notifications.
+ 

@@ -5,10 +5,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 class NotificationHelper {
   // Day 7: Background Execution
-  // - Plan: explore `workmanager` or `android_alarm_manager_plus` to run a background
-  //   task every 15 minutes on Android that fetches the Firebase DB and triggers
-  //   a notification when `riskdetected` is true.
-  // - See DAY_7.md at the repo root for full notes and implementation guidance.
+  
 
   NotificationHelper._privateConstructor();
 
