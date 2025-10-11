@@ -4,11 +4,19 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 class NotificationHelper {
+  // Day 7: Background Execution
+  // - Plan: explore `workmanager` or `android_alarm_manager_plus` to run a background
+  //   task every 15 minutes on Android that fetches the Firebase DB and triggers
+  //   a notification when `riskdetected` is true.
+  // - See DAY_7.md at the repo root for full notes and implementation guidance.
+
   NotificationHelper._privateConstructor();
 
-  static final NotificationHelper instance = NotificationHelper._privateConstructor();
+  static final NotificationHelper instance =
+      NotificationHelper._privateConstructor();
 
-  final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
 
   Future<void> init() async {
     // Initialize timezones for scheduling
@@ -25,14 +33,15 @@ class NotificationHelper {
   }
 
   Future<void> showFloodAlertNow() async {
-    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
-      'flood_alerts',
-      'Flood Alerts',
-      channelDescription: 'Alerts for dangerous roads',
-      importance: Importance.max,
-      priority: Priority.high,
-      ticker: 'ticker',
-    );
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
+          'flood_alerts',
+          'Flood Alerts',
+          channelDescription: 'Alerts for dangerous roads',
+          importance: Importance.max,
+          priority: Priority.high,
+          ticker: 'ticker',
+        );
 
     const NotificationDetails generalNotificationDetails = NotificationDetails(
       android: androidDetails,
@@ -47,15 +56,18 @@ class NotificationHelper {
   }
 
   Future<void> scheduleFloodAlert(DateTime scheduledDate) async {
-    const AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
-      'flood_alerts',
-      'Flood Alerts',
-      channelDescription: 'Alerts for dangerous roads',
-      importance: Importance.max,
-      priority: Priority.high,
-    );
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
+          'flood_alerts',
+          'Flood Alerts',
+          channelDescription: 'Alerts for dangerous roads',
+          importance: Importance.max,
+          priority: Priority.high,
+        );
 
-    const NotificationDetails platformDetails = NotificationDetails(android: androidDetails);
+    const NotificationDetails platformDetails = NotificationDetails(
+      android: androidDetails,
+    );
 
     final tz.TZDateTime tzDate = tz.TZDateTime.from(scheduledDate, tz.local);
 
@@ -72,4 +84,3 @@ class NotificationHelper {
     );
   }
 }
-
