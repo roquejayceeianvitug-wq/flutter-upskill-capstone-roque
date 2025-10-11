@@ -1,8 +1,14 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
+import 'weather_page.dart';
+import 'notification_helper.dart';
 
-// The main entry point of the application
+// The main entry point of the application wrapped with Riverpod's ProviderScope
 void main() {
-  runApp(const MyApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  // Initialize notifications before runApp
+  NotificationHelper.instance.init();
+  runApp(const ProviderScope(child: MyApp()));
 }
 
 // A simple data model for a user report
@@ -170,6 +176,21 @@ class HomePage extends StatelessWidget {
                     label: 'About & Help',
                     onPressed: () =>
                         _navigateToPage(context, const AboutPage()),
+                  ),
+                  DashboardButton(
+                    icon: Icons.cloud,
+                    label: 'Weather',
+                    onPressed: () =>
+                        _navigateToPage(context, const WeatherPage()),
+                  ),
+                  // Notification demo tile
+                  DashboardButton(
+                    icon: Icons.notification_add,
+                    label: 'Notify (Day 6)',
+                    onPressed: () => _navigateToPage(
+                      context,
+                      const NotificationDemoPage(),
+                    ),
                   ),
                 ],
               ),
@@ -448,6 +469,64 @@ class AboutPage extends StatelessWidget {
             Text(
               'Version 1.0 (Front-End Only)',
               style: TextStyle(fontSize: 16, color: Colors.grey),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// A simple page demonstrating notifications for Day 6
+class NotificationDemoPage extends StatelessWidget {
+  const NotificationDemoPage({super.key});
+
+  void _showInAppAlert(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Flood Alert'),
+        content: const Text('Road ahead maybe dangerous'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Day 6: Local Notifications')),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ElevatedButton.icon(
+              icon: const Icon(Icons.notification_important),
+              label: const Text('Show Flood Alert Now'),
+              onPressed: () {
+                // Show in-app popup immediately, then fire off notification
+                _showInAppAlert(context);
+                NotificationHelper.instance.showFloodAlertNow();
+              },
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton.icon(
+              icon: const Icon(Icons.schedule),
+              label: const Text('Schedule Flood Alert (10s)'),
+              onPressed: () async {
+                final scheduled = DateTime.now().add(const Duration(seconds: 10));
+                final messenger = ScaffoldMessenger.of(context);
+                await NotificationHelper.instance.scheduleFloodAlert(scheduled);
+                messenger.showSnackBar(
+                  const SnackBar(content: Text('Scheduled in 10 seconds')),
+                );
+              },
             ),
           ],
         ),
