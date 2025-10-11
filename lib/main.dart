@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 import 'weather_page.dart';
 import 'notification_helper.dart';
+ 
 
 // The main entry point of the application wrapped with Riverpod's ProviderScope
 void main() {
@@ -9,7 +10,7 @@ void main() {
   // Initialize notifications before runApp
   NotificationHelper.instance.init();
 
-  runApp(const ProviderScope(child: MyApp()));
+  
   runApp(const ProviderScope(child: MyApp()));
 }
 
