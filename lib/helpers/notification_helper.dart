@@ -31,7 +31,10 @@ class NotificationHelper {
   }
 
   // Show instant flood alert notification
-  static Future<void> showInstantNotification() async {
+  static Future<void> showInstantNotification({
+    String title = '🚨 Flood Alert',
+    String body = 'Road ahead may be dangerous!',
+  }) async {
     const AndroidNotificationDetails androidDetails =
         AndroidNotificationDetails(
       'flood_alert_channel',
@@ -51,8 +54,8 @@ class NotificationHelper {
 
     await _notificationsPlugin.show(
       0,
-      '🚨 Flood Alert',
-      'Road ahead may be dangerous!',
+      title,
+      body,
       generalNotificationDetails,
       payload: 'flood_alert_instant',
     );
