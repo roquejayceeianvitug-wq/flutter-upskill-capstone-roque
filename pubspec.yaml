@@ -20,6 +20,12 @@ dependencies:
   # HTTP requests for API calls
   http: ^1.2.0
 
+  # Local notifications for flood alerts
+  flutter_local_notifications: ^17.1.2
+  
+  # Timezone support for scheduled notifications
+  timezone: ^0.9.4
+
   # Google Maps Flutter (for navigation map)
   google_maps_flutter: ^2.9.0
 
