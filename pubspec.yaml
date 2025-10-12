@@ -14,6 +14,12 @@ dependencies:
   # iOS-style icons
   cupertino_icons: ^1.0.8
 
+  # State management with Riverpod
+  flutter_riverpod: ^2.3.6
+
+  # HTTP requests for API calls
+  http: ^1.2.0
+
   # Google Maps Flutter (for navigation map)
   google_maps_flutter: ^2.9.0
 
@@ -31,9 +37,6 @@ dependencies:
 
   # Polyline points for routes
   flutter_polyline_points: ^2.0.0
-
-  # HTTP for API requests (like flood data)
-  http: ^1.2.0
 
 dev_dependencies:
   flutter_test:
