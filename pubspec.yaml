@@ -26,6 +26,10 @@ dependencies:
   # Timezone support for scheduled notifications
   timezone: ^0.9.4
 
+  # Interactive maps with OpenStreetMap (Day 8-9)
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+
   # Google Maps Flutter (for navigation map)
   google_maps_flutter: ^2.9.0
 

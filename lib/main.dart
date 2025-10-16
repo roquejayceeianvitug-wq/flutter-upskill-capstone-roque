@@ -7,6 +7,7 @@ import 'pages/emergency_resources_page.dart';
 import 'pages/resource_items_page.dart';
 import 'helpers/notification_helper.dart';
 import 'helpers/background_helper.dart';
+import 'screens/map_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,6 +44,8 @@ class _MyAppState extends State<MyApp> {
       initialRoute: '/',
       routes: {
         '/': (context) => const BackgroundPage(),
+        '/map': (context) => const MapScreen(),
+        '/background': (context) => const BackgroundPage(),
         '/weather': (context) => const WeatherPage(),
         '/notifications': (context) => const NotificationPage(),
         '/posts': (context) => const PostListPage(),
@@ -84,6 +87,11 @@ class PostListPage extends ConsumerWidget {
         title: const Text('Posts List (JSON API)'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.map),
+            tooltip: 'Flood Map (Day 8-9)',
+            onPressed: () => Navigator.pushNamed(context, '/map'),
+          ),
           IconButton(
             icon: const Icon(Icons.home),
             tooltip: 'Go to Day 2 Home',
@@ -239,6 +247,11 @@ class WeatherPage extends ConsumerWidget {
         foregroundColor: Colors.white,
         elevation: 0,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.map),
+            tooltip: 'Flood Map (Day 8-9)',
+            onPressed: () => Navigator.pushNamed(context, '/map'),
+          ),
           IconButton(
             icon: const Icon(Icons.notifications),
             tooltip: 'Flood Alerts (Day 6)',
@@ -551,6 +564,18 @@ class _NotificationPageState extends State<NotificationPage> {
         title: const Text('🚨 Flood Alert Notifications'),
         backgroundColor: Colors.redAccent,
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.map),
+            tooltip: 'Flood Map (Day 8-9)',
+            onPressed: () => Navigator.pushNamed(context, '/map'),
+          ),
+          IconButton(
+            icon: const Icon(Icons.cloud),
+            tooltip: 'Weather (Day 5)',
+            onPressed: () => Navigator.pushNamed(context, '/weather'),
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -812,6 +837,11 @@ class BackgroundPage extends StatelessWidget {
         title: const Text('Day 7: Background Execution'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.map),
+            tooltip: 'Flood Map (Day 8-9)',
+            onPressed: () => Navigator.pushNamed(context, '/map'),
+          ),
           IconButton(
             icon: const Icon(Icons.cloud),
             tooltip: 'Weather Page',
