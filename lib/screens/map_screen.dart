@@ -60,7 +60,7 @@ class _MapScreenState extends State<MapScreen> {
         _isLoading = false;
         _statusMessage = 'Unable to get location. Using default view.';
       });
-      
+
       // Default to San Fernando, Pampanga
       _mapController.move(
         LatLng(15.0394, 120.6797),
@@ -71,8 +71,9 @@ class _MapScreenState extends State<MapScreen> {
 
   void _checkFloodZoneStatus() {
     if (_userPosition != null) {
-      bool inFloodZone = LocationHelper.isInFloodZone(_userPosition!, _floodZones);
-      
+      bool inFloodZone =
+          LocationHelper.isInFloodZone(_userPosition!, _floodZones);
+
       if (inFloodZone != _isInFloodZone) {
         setState(() {
           _isInFloodZone = inFloodZone;
@@ -96,7 +97,7 @@ class _MapScreenState extends State<MapScreen> {
     for (var zone in _floodZones) {
       Color markerColor;
       IconData markerIcon;
-      
+
       switch (zone.severity) {
         case 'high':
           markerColor = Colors.red;
@@ -164,7 +165,7 @@ class _MapScreenState extends State<MapScreen> {
   List<CircleMarker> _buildFloodZoneCircles() {
     return _floodZones.map((zone) {
       Color circleColor;
-      
+
       switch (zone.severity) {
         case 'high':
           circleColor = Colors.red.withOpacity(0.3);
@@ -196,7 +197,8 @@ class _MapScreenState extends State<MapScreen> {
         zone.latitude,
         zone.longitude,
       );
-      distance = '\nDistance: ${LocationHelper.formatDistance(distanceInMeters)}';
+      distance =
+          '\nDistance: ${LocationHelper.formatDistance(distanceInMeters)}';
     }
 
     showDialog(
@@ -298,7 +300,8 @@ class _MapScreenState extends State<MapScreen> {
                   mapController: _mapController,
                   options: MapOptions(
                     initialCenter: _userPosition != null
-                        ? LatLng(_userPosition!.latitude, _userPosition!.longitude)
+                        ? LatLng(
+                            _userPosition!.latitude, _userPosition!.longitude)
                         : LatLng(15.0394, 120.6797), // San Fernando, Pampanga
                     initialZoom: 13.0,
                     minZoom: 5.0,
@@ -306,7 +309,8 @@ class _MapScreenState extends State<MapScreen> {
                   ),
                   children: [
                     TileLayer(
-                      urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                      urlTemplate:
+                          'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                       userAgentPackageName: 'com.example.flood_alert_app',
                     ),
                     CircleLayer(circles: _buildFloodZoneCircles()),
@@ -335,7 +339,8 @@ class _MapScreenState extends State<MapScreen> {
                                   : 'Safe: No flood zones nearby',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: _isInFloodZone ? Colors.red : Colors.green,
+                                color:
+                                    _isInFloodZone ? Colors.red : Colors.green,
                               ),
                             ),
                           ),
@@ -376,7 +381,7 @@ class _MapScreenState extends State<MapScreen> {
               itemBuilder: (context, index) {
                 final zone = _floodZones[index];
                 String distance = '';
-                
+
                 if (_userPosition != null) {
                   double distanceInMeters = LocationHelper.calculateDistance(
                     _userPosition!.latitude,
@@ -390,11 +395,15 @@ class _MapScreenState extends State<MapScreen> {
                 return ListTile(
                   leading: Icon(
                     zone.severity == 'high' ? Icons.warning : Icons.info,
-                    color: zone.severity == 'high' ? Colors.red : 
-                           zone.severity == 'medium' ? Colors.orange : Colors.yellow[700],
+                    color: zone.severity == 'high'
+                        ? Colors.red
+                        : zone.severity == 'medium'
+                            ? Colors.orange
+                            : Colors.yellow[700],
                   ),
                   title: Text(zone.name),
-                  subtitle: Text('Risk: ${zone.severity.toUpperCase()}${distance.isNotEmpty ? ' • $distance away' : ''}'),
+                  subtitle: Text(
+                      'Risk: ${zone.severity.toUpperCase()}${distance.isNotEmpty ? ' • $distance away' : ''}'),
                   onTap: () {
                     Navigator.pop(context);
                     _mapController.move(

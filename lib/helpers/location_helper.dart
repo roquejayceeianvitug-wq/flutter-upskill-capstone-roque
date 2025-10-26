@@ -39,7 +39,8 @@ class LocationHelper {
     }
 
     if (permission == LocationPermission.deniedForever) {
-      print('Location permissions are permanently denied, cannot request permissions.');
+      print(
+          'Location permissions are permanently denied, cannot request permissions.');
       return null;
     }
 
@@ -98,7 +99,7 @@ class LocationHelper {
         zone.latitude,
         zone.longitude,
       );
-      
+
       if (distance <= zone.radiusInMeters) {
         return true;
       }
